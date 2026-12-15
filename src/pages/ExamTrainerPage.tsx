@@ -93,7 +93,7 @@ export const ExamTrainerPage: React.FC<ExamTrainerPageProps> = ({
         </div>
         <h1 className="page-title">Klausur-Trainer &amp; Leitner-Karten</h1>
         <p className="page-subtitle">
-          Trainiere gezielt Klausurfragen aus allen 8 Kapiteln oder wiederhole Kernkonzepte mit dem
+          Trainiere gezielt Klausurfragen aus allen {chapters.length} Kapiteln oder wiederhole Kernkonzepte mit dem
           3-Box-Leitner-Karteikartensystem.
         </p>
       </div>

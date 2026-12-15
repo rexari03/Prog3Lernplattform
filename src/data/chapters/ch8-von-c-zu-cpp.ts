@@ -1120,6 +1120,7 @@ for (const auto& elem : collection)  // 3. Keine Kopie, nur lesend (Standardwahl
         'ch8-referenzen',
         'ch5-parameter-stack-main',
         'ch4-zeiger-auf-zeiger-const',
+        'ch9-klassen-programmstruktur',
       ],
       quiz: [
         {

@@ -17,7 +17,7 @@ export const LearningPathsPage: React.FC<LearningPathsPageProps> = ({ progress, 
           <Compass size={14} />
           <span>Themenübergreifende Routen</span>
         </div>
-        <h1 className="page-title">6 Kuratierte Lernpfade durch Prog3</h1>
+        <h1 className="page-title">{learningPaths.length} Kuratierte Lernpfade durch Prog3</h1>
         <p className="page-subtitle">
           Verbinde Konzepte über Kapitelgrenzen hinweg — z. B. vom Stack-Frame über Zeiger bis zu
           dynamischen Listen oder vom C-Code direkt zu C++20.

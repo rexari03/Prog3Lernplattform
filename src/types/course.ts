@@ -6,7 +6,8 @@ export type LabId =
   | 'call-stack'
   | 'format-io'
   | 'linked-list'
-  | 'cpp-transition';
+  | 'cpp-transition'
+  | 'cpp-oop-lifecycle';
 
 export type CalloutVariant = 'info' | 'warning' | 'tip' | 'exam-trap' | 'comparison';
 

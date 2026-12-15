@@ -20,6 +20,7 @@ const VALID_LAB_IDS: LabId[] = [
   'format-io',
   'linked-list',
   'cpp-transition',
+  'cpp-oop-lifecycle',
 ];
 
 function parseHash(rawHash: string): Route {

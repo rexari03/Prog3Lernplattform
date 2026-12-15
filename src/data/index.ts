@@ -15,6 +15,7 @@ import { ch5Funktionen } from './chapters/ch5-funktionen';
 import { ch6EinAusgabe } from './chapters/ch6-ein-ausgabe';
 import { ch7Datenstrukturen } from './chapters/ch7-datenstrukturen';
 import { ch8VonCZuCpp } from './chapters/ch8-von-c-zu-cpp';
+import { ch9KlassenObjekte } from './chapters/ch9-klassen-objekte';
 import {
   part1Exercises,
   part1Flashcards,
@@ -26,6 +27,12 @@ import {
   part2Flashcards,
   part2Glossary,
 } from './extras/part2-extras';
+import {
+  part3Exercises,
+  part3Flashcards,
+  part3Glossary,
+  part3LearningPaths,
+} from './extras/part3-extras';
 
 export const chapters: Chapter[] = [
   ch1Uebersetzung,
@@ -36,12 +43,13 @@ export const chapters: Chapter[] = [
   ch6EinAusgabe,
   ch7Datenstrukturen,
   ch8VonCZuCpp,
+  ch9KlassenObjekte,
 ];
 
-export const learningPaths: LearningPath[] = [...part2LearningPaths];
-export const allExercises: ExerciseItem[] = [...part1Exercises, ...part2Exercises];
-export const allFlashcards: Flashcard[] = [...part1Flashcards, ...part2Flashcards];
-export const allGlossaryEntries: GlossaryEntry[] = [...part1Glossary, ...part2Glossary];
+export const learningPaths: LearningPath[] = [...part2LearningPaths, ...part3LearningPaths];
+export const allExercises: ExerciseItem[] = [...part1Exercises, ...part2Exercises, ...part3Exercises];
+export const allFlashcards: Flashcard[] = [...part1Flashcards, ...part2Flashcards, ...part3Flashcards];
+export const allGlossaryEntries: GlossaryEntry[] = [...part1Glossary, ...part2Glossary, ...part3Glossary];
 
 export const allLessons: Lesson[] = chapters.flatMap((c) => c.lessons);
 

@@ -20,6 +20,7 @@ import {
   getLessonById,
   learningPaths,
 } from '../data';
+import { LAB_METADATA } from '../labs';
 import { ProgressState } from '../hooks/useProgress';
 
 interface DashboardPageProps {
@@ -64,7 +65,8 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ progress, onNaviga
             </h1>
             <p className="page-subtitle" style={{ marginTop: '0.5rem' }}>
               Meistere Übersetzungspipeline, Zeigerarithmetik, Speicherlayout, Call-Stack, dynamische
-              Datenstrukturen und den Übergang von C zu C++ — mit 8 Live-Laboren, Klausur-Trainer und
+              Datenstrukturen sowie den Umstieg auf C++ inklusive Klassen, Dreier-Regel, Operatoren,
+              Exceptions &amp; Streams — mit {LAB_METADATA.length} Live-Laboren, Klausur-Trainer und
               Übungsaufgaben.
             </p>
           </div>
@@ -125,7 +127,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ progress, onNaviga
               Lernkarten &amp; Labore
             </div>
             <div style={{ fontSize: '1.45rem', fontWeight: 800, marginTop: '0.2rem', fontFamily: 'var(--font-mono)' }}>
-              {allFlashcards.length} / 8 Labs
+              {allFlashcards.length} / {LAB_METADATA.length} Labs
             </div>
             <div style={{ fontSize: '0.78rem', color: 'var(--text-tertiary)', marginTop: '0.35rem' }}>
               Leitner-Wiederholung
@@ -148,9 +150,9 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ progress, onNaviga
               <FlaskConical size={20} style={{ color: 'var(--accent)' }} />
               <ArrowRight size={15} style={{ color: 'var(--text-tertiary)' }} />
             </div>
-            <strong>8 Interaktive Labore</strong>
+            <strong>{LAB_METADATA.length} Interaktive Labore</strong>
             <span style={{ fontSize: '0.82rem', color: 'var(--text-secondary)' }}>
-              GCC-Pipeline, Struct-Padding, Zeiger-Heap, Call-Stack, stdin-Puffer &amp; Linked List
+              GCC-Pipeline, Struct-Padding, Zeiger-Heap, Call-Stack, Linked List &amp; C++ OOP-Lebenszyklus
             </span>
           </button>
 
@@ -180,7 +182,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ progress, onNaviga
               <Compass size={20} style={{ color: 'var(--success)' }} />
               <ArrowRight size={15} style={{ color: 'var(--text-tertiary)' }} />
             </div>
-            <strong>{learningPaths.length || 6} Lernpfade</strong>
+            <strong>{learningPaths.length} Lernpfade</strong>
             <span style={{ fontSize: '0.82rem', color: 'var(--text-secondary)' }}>
               Themenübergreifende Routen durch die Vorlesung (z. B. Speicher, Zeiger, C→C++)
             </span>
@@ -204,12 +206,12 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ progress, onNaviga
         </div>
       </section>
 
-      {/* 8 Chapter Cards */}
+          {/* Chapter Cards */}
       <section>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.85rem', flexWrap: 'wrap', gap: '0.5rem' }}>
           <h2 style={{ fontSize: '1.15rem', display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
             <Layers size={19} style={{ color: 'var(--accent)' }} />
-            <span>Alle 8 Vorlesungskapitel</span>
+            <span>Alle {chapters.length} Vorlesungskapitel</span>
           </h2>
           <button type="button" className="btn btn-sm" onClick={() => onNavigate('/glossar')}>
             <BookMarked size={14} />

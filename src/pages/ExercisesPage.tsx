@@ -52,8 +52,8 @@ export const ExercisesPage: React.FC<ExercisesPageProps> = ({
         </div>
         <h1 className="page-title">Übungsaufgaben &amp; Bug-Hunt</h1>
         <p className="page-subtitle">
-          Alle Aufgaben aus Übung 3, Übung 5 und Aufgabe 8.1 — mit gestuften Hinweisen,
-          Bug-Hunt-Modus für fehlerhaften Code und kommentierter Musterlösung.
+          Alle Aufgaben aus Übung 3, Übung 5, Aufgabe 8.1 sowie Vorlesung 10 (Aufgabe 10.1 &amp; Bug-Hunts)
+          — mit gestuften Hinweisen, Bug-Hunt-Modus und kommentierter Musterlösung.
         </p>
       </div>
 

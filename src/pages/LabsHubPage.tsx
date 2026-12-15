@@ -81,10 +81,10 @@ export const LabsHubPage: React.FC<LabsHubPageProps> = ({ labId, onNavigate }) =
           <FlaskConical size={14} />
           <span>Experimentier-Umgebungen</span>
         </div>
-        <h1 className="page-title">8 Interaktive C &amp; C++ Labore</h1>
+        <h1 className="page-title">{LAB_METADATA.length} Interaktive C &amp; C++ Labore</h1>
         <p className="page-subtitle">
           Visualisiere Speicheradressen, Padding-Bytes, GCC-Zwischenstufen, Zeigerarithmetik,
-          Call-Stack-Frames, stdin-Puffer und verkettete Listen in Echtzeit.
+          Call-Stack-Frames, stdin-Puffer, verkettete Listen sowie C++ OOP-Lebenszyklus &amp; Dreier-Regel in Echtzeit.
         </p>
       </div>
 

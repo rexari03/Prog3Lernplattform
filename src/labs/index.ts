@@ -8,6 +8,7 @@ import { CallStackLab } from './CallStackLab';
 import { FormatIOLab } from './FormatIOLab';
 import { LinkedListLab } from './LinkedListLab';
 import { CppTransitionLab } from './CppTransitionLab';
+import { CppOopLifecycleLab } from './CppOopLifecycleLab';
 
 export interface LabMeta {
   id: LabId;
@@ -92,6 +93,15 @@ export const LAB_METADATA: LabMeta[] = [
     topics: ['C vs. C++ Diff', 'T& vs. const T&', 'Overload-Resolution'],
     defaultTab: 'diff',
   },
+  {
+    id: 'cpp-oop-lifecycle',
+    chapterNumber: 9,
+    chapterId: 'ch9-klassen-objekte',
+    title: 'C++ OOP- & Dreier-Regel-Labor',
+    subtitle: 'Lebenszyklus-Tracer (Quiz 10.1–10.5), Dreier-Regel-Heap und const/this/friend-Prüfer',
+    topics: ['Konstruktion/Destruktion', 'Dreier-Regel', 'const & friend'],
+    defaultTab: 'lifecycle',
+  },
 ];
 
 export const LAB_COMPONENTS: Record<LabId, React.FC<LabProps>> = {
@@ -103,6 +113,7 @@ export const LAB_COMPONENTS: Record<LabId, React.FC<LabProps>> = {
   'format-io': FormatIOLab,
   'linked-list': LinkedListLab,
   'cpp-transition': CppTransitionLab,
+  'cpp-oop-lifecycle': CppOopLifecycleLab,
 };
 
 export function getLabMeta(labId: LabId): LabMeta | undefined {

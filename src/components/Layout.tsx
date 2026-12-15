@@ -12,8 +12,8 @@ import {
   Sun,
   X,
 } from 'lucide-react';
-import { allLessons, chapters, getChapterById, getLessonById } from '../data';
-import { getLabMeta } from '../labs';
+import { allLessons, chapters, getChapterById, getLessonById, learningPaths } from '../data';
+import { getLabMeta, LAB_METADATA } from '../labs';
 import { Route } from '../hooks/useRouter';
 import { Theme } from '../hooks/useTheme';
 
@@ -129,7 +129,7 @@ export const Layout: React.FC<LayoutProps> = ({
             >
               <Compass size={16} />
               <span>Lernpfade</span>
-              <span className="nav-item-meta">6</span>
+              <span className="nav-item-meta">{learningPaths.length}</span>
             </button>
             <button
               type="button"
@@ -138,7 +138,7 @@ export const Layout: React.FC<LayoutProps> = ({
             >
               <FlaskConical size={16} />
               <span>Interaktive Labore</span>
-              <span className="nav-item-meta">8</span>
+              <span className="nav-item-meta">{LAB_METADATA.length}</span>
             </button>
             <button
               type="button"
@@ -166,7 +166,7 @@ export const Layout: React.FC<LayoutProps> = ({
             </button>
           </nav>
 
-          <div className="sidebar-section-label">Kapitel (1–8)</div>
+          <div className="sidebar-section-label">Kapitel (1–{chapters.length})</div>
           <nav className="sidebar-nav">
             {chapters.map((ch) => {
               const chDone = ch.lessons.filter((l) => completedLessons.includes(l.id)).length;

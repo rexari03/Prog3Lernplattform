@@ -20,7 +20,7 @@ const CATEGORIES: Array<'Alle' | GlossaryEntry['category']> = [
   'Werkzeuge',
 ];
 
-type CheatSheetTab = 'printf-scanf' | 'const-ptr' | 'storage' | 'c-vs-cpp' | 'gcc-make';
+type CheatSheetTab = 'printf-scanf' | 'const-ptr' | 'storage' | 'c-vs-cpp' | 'cpp-oop' | 'gcc-make';
 
 export const GlossaryPage: React.FC<GlossaryPageProps> = ({ onNavigate }) => {
   const [mainTab, setMainTab] = useState<'glossary' | 'cheatsheets'>('glossary');
@@ -53,7 +53,7 @@ export const GlossaryPage: React.FC<GlossaryPageProps> = ({ onNavigate }) => {
         <h1 className="page-title">Glossar &amp; Klausur-Spickzettel</h1>
         <p className="page-subtitle">
           Durchsuche alle Fachbegriffe aus Prog3 oder nutze die kompakten Spickzettel-Tabellen
-          für printf/scanf, const-Zeiger, Speicherklassen, C vs. C++ und GCC/Make.
+          für printf/scanf, const-Zeiger, Speicherklassen, C vs. C++, C++ OOP &amp; Dreier-Regel sowie GCC/Make.
         </p>
       </div>
 
@@ -70,7 +70,7 @@ export const GlossaryPage: React.FC<GlossaryPageProps> = ({ onNavigate }) => {
           className={`tab-btn${mainTab === 'cheatsheets' ? ' active' : ''}`}
           onClick={() => setMainTab('cheatsheets')}
         >
-          Spickzettel-Tabellen (5)
+          Spickzettel-Tabellen (6)
         </button>
       </div>
 
@@ -171,6 +171,7 @@ export const GlossaryPage: React.FC<GlossaryPageProps> = ({ onNavigate }) => {
                 { id: 'const-ptr', label: 'const-Zeiger' },
                 { id: 'storage', label: 'Speicherklassen' },
                 { id: 'c-vs-cpp', label: 'C vs. C++' },
+                { id: 'cpp-oop', label: 'C++ OOP & Dreier-Regel' },
                 { id: 'gcc-make', label: 'GCC & Make' },
               ] as const
             ).map((t) => (
@@ -386,6 +387,55 @@ export const GlossaryPage: React.FC<GlossaryPageProps> = ({ onNavigate }) => {
                       <td>Funktionsüberladung</td>
                       <td>Nicht erlaubt (eindeutige Namen nötig)</td>
                       <td>Erlaubt (Name Mangling anhand Parametertypen)</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          )}
+
+          {cheatTab === 'cpp-oop' && (
+            <div className="table-card">
+              <div className="table-title">C++ OOP, Dreier-Regel, Streams &amp; Exceptions</div>
+              <div className="table-scroll">
+                <table className="data-table">
+                  <thead>
+                    <tr>
+                      <th>Thema</th>
+                      <th>Wichtigste Regeln</th>
+                      <th>Klausurfalle</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>Sichtbarkeit &amp; Header</strong></td>
+                      <td>In <code className="inline-code">class</code> Standard <code className="inline-code">private</code>; <code className="inline-code">.h</code> enthält alle Attribute + Köpfe; <code className="inline-code">.cpp</code> definiert via <code className="inline-code">Klasse::...</code>.</td>
+                      <td>Semikolon nach <code className="inline-code">class &#123;...&#125;;</code> und <code className="inline-code">#include "Klasse.h"</code> in <code className="inline-code">.cpp</code> nicht vergessen.</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Komposition &amp; Init.-Liste</strong></td>
+                      <td>Erst Attribut-Objekte (in Klassendeklarations-Reihenfolge!), dann Rumpf; Destruktion exakt umgekehrt.</td>
+                      <td><code className="inline-code">const</code>- und <code className="inline-code">&amp;</code>-Attribute MÜSSEN in der Initialisierungsliste stehen.</td>
+                    </tr>
+                    <tr>
+                      <td><strong>const-Methoden</strong></td>
+                      <td><code className="inline-code">const</code> hinter Parameterliste in <code className="inline-code">.h</code> &amp; <code className="inline-code">.cpp</code>; <code className="inline-code">this</code> hat Typ <code className="inline-code">const C*</code>.</td>
+                      <td>Auf <code className="inline-code">const T&amp;</code> kompilieren NUR <code className="inline-code">const</code>-Methoden; <code className="inline-code">C* get() const &#123; return this; &#125;</code> ist ungültig!</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Dreier-Regel</strong></td>
+                      <td>Copy-Konstruktor (<code className="inline-code">T(const T&amp;)</code>), Destruktor (<code className="inline-code">~T()</code>) &amp; <code className="inline-code">T&amp; operator=(const T&amp;)</code>.</td>
+                      <td>In <code className="inline-code">operator=</code>: <code className="inline-code">if (this == &amp;other) return *this;</code> vor <code className="inline-code">delete[]</code>!</td>
+                    </tr>
+                    <tr>
+                      <td><strong>I/O-Operatoren &amp; friend</strong></td>
+                      <td><code className="inline-code">&lt;&lt;</code> / <code className="inline-code">&gt;&gt;</code> als globale Funktionen (<code className="inline-code">ostream&amp;</code>/<code className="inline-code">istream&amp;</code> zurückgeben); <code className="inline-code">friend</code> nur sparsam.</td>
+                      <td>Bei <code className="inline-code">operator&gt;&gt;</code> ist Zielobjekt NICHT <code className="inline-code">const</code> (<code className="inline-code">Vektor&amp;</code>).</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Exceptions &amp; Streams</strong></td>
+                      <td>Stack-Objekt werfen, <code className="inline-code">catch(...)</code> fängt alles; kein <code className="inline-code">finally</code> (Destruktoren räumen auf); <code className="inline-code">fail()</code>/<code className="inline-code">clear()</code>.</td>
+                      <td>Fehlende <code className="inline-code">throw(...)</code>-Angabe am Kopf erlaubt in C++ <strong>jede</strong> Exception (umgekehrt zu Java!).</td>
                     </tr>
                   </tbody>
                 </table>
