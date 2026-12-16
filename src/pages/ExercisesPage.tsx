@@ -57,8 +57,8 @@ export const ExercisesPage: React.FC<ExercisesPageProps> = ({
         </p>
       </div>
 
-      {/* Filters */}
-      <div className="card" style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
+      {/* Filters (un-carded toolbar strip) */}
+      <div className="toolbar-strip">
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem', alignItems: 'center', justifyContent: 'space-between' }}>
           <div className="pill-row">
             <button

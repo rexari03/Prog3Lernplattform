@@ -27,6 +27,7 @@ export const Callout: React.FC<CalloutProps> = ({ variant, title, body, code }) 
       <div className="callout-header">
         {cfg.icon}
         <span>{title || cfg.label}</span>
+        {title && title !== cfg.label && <span className="callout-tag">{cfg.label}</span>}
       </div>
       <div className="callout-body">
         <RichText text={body} />

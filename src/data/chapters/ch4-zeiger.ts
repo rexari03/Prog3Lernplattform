@@ -6,7 +6,7 @@ export const ch4Zeiger: Chapter = {
   title: 'Zeiger & Speicherverwaltung',
   shortTitle: 'Zeiger & Heap',
   subtitle: 'Adressen (&/*), Adressarithmetik, char[] vs. char*, malloc/free, -> und const-Zeiger',
-  accentColor: '#7c3aed',
+  accentColor: '#c2410c',
   iconName: 'Crosshair',
   lectureRef: 'Vorlesung Kapitel 5 · Prof. Dr. Holger Peine',
   learningGoals: [

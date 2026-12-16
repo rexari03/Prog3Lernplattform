@@ -40,7 +40,6 @@ export const LearningPathsPage: React.FC<LearningPathsPageProps> = ({ progress, 
               key={path.id}
               className="card"
               style={{
-                borderLeft: `4px solid ${path.accentColor}`,
                 display: 'flex',
                 flexDirection: 'column',
                 gap: '1rem',
@@ -49,8 +48,8 @@ export const LearningPathsPage: React.FC<LearningPathsPageProps> = ({ progress, 
               <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'flex-start', gap: '0.75rem' }}>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem', maxWidth: '65ch' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                    <span className="badge" style={{ borderColor: path.accentColor, color: path.accentColor }}>
-                      Lernpfad {pIdx + 1}
+                    <span className="chapter-stamp" style={{ color: path.accentColor }}>
+                      PFAD {String(pIdx + 1).padStart(2, '0')}
                     </span>
                     <span style={{ fontSize: '0.82rem', fontFamily: 'var(--font-mono)', color: 'var(--text-secondary)' }}>
                       {doneCount}/{steps.length} Schritte ({pct}%)
@@ -63,7 +62,7 @@ export const LearningPathsPage: React.FC<LearningPathsPageProps> = ({ progress, 
                 {nextLesson && (
                   <button
                     type="button"
-                    className="btn btn-primary btn-sm"
+                    className="btn btn-sm"
                     onClick={() => onNavigate(`/lektion/${nextLesson.id}`)}
                   >
                     <span>{doneCount > 0 && doneCount < steps.length ? 'Fortsetzen' : 'Pfad starten'}</span>

@@ -31,7 +31,7 @@ export const ChapterPage: React.FC<ChapterPageProps> = ({ chapterId, progress, o
   const pct = chapter.lessons.length > 0 ? Math.round((doneCount / chapter.lessons.length) * 100) : 0;
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '1.75rem' }}>
       <div>
         <div className="breadcrumbs">
           <button type="button" className="breadcrumb-link" onClick={() => onNavigate('/')}>
@@ -42,21 +42,25 @@ export const ChapterPage: React.FC<ChapterPageProps> = ({ chapterId, progress, o
         </div>
 
         <div className="page-header" style={{ marginBottom: 0 }}>
-          <div className="page-eyebrow" style={{ color: chapter.accentColor }}>
-            <span>Kapitel {chapter.number}</span>
-            {chapter.lectureRef && <span>· {chapter.lectureRef}</span>}
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', flexWrap: 'wrap' }}>
+            <span className="chapter-stamp" style={{ color: chapter.accentColor }}>
+              KAP. {String(chapter.number).padStart(2, '0')}
+            </span>
+            {chapter.lectureRef && (
+              <span className="page-eyebrow">{chapter.lectureRef}</span>
+            )}
           </div>
-          <h1 className="page-title">{chapter.title}</h1>
+          <h1 className="page-title" style={{ marginTop: '0.2rem' }}>{chapter.title}</h1>
           <p className="page-subtitle">{chapter.subtitle}</p>
         </div>
       </div>
 
-      {/* Progress & Linked Lab */}
-      <div className="grid-2">
-        <div className="card" style={{ display: 'flex', flexDirection: 'column', gap: '0.8rem' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', fontWeight: 700 }}>
+      {/* Un-carded Learning Goals + Linked Lab Card */}
+      <div className="grid-2" style={{ alignItems: 'start', gap: '1.5rem' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', fontWeight: 700, fontFamily: 'var(--font-display)' }}>
             <Target size={18} style={{ color: chapter.accentColor }} />
-            <span>Lernziele</span>
+            <span>Lernziele dieses Kapitels</span>
           </div>
           <ul className="lesson-list">
             {chapter.learningGoals.map((goal, idx) => (
@@ -66,10 +70,10 @@ export const ChapterPage: React.FC<ChapterPageProps> = ({ chapterId, progress, o
         </div>
 
         <div className="card" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: '1rem' }}>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.55rem' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-              <span style={{ fontWeight: 700 }}>Kapitel-Fortschritt</span>
-              <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.85rem' }}>
+              <span style={{ fontWeight: 700, fontFamily: 'var(--font-display)' }}>Kapitel-Fortschritt</span>
+              <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.84rem' }}>
                 {doneCount}/{chapter.lessons.length} ({pct}%)
               </span>
             </div>
@@ -85,7 +89,7 @@ export const ChapterPage: React.FC<ChapterPageProps> = ({ chapterId, progress, o
             style={{
               padding: '0.9rem',
               borderRadius: 'var(--radius-md)',
-              background: 'var(--bg-subtle)',
+              background: 'var(--bg-elevated)',
               border: '1px solid var(--border-subtle)',
               display: 'flex',
               flexDirection: 'column',
@@ -113,63 +117,53 @@ export const ChapterPage: React.FC<ChapterPageProps> = ({ chapterId, progress, o
         </div>
       </div>
 
-      {/* Lessons List */}
+      {/* Unified Syllabus List instead of 6 separate floating cards */}
       <section style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-        <h2 style={{ fontSize: '1.15rem' }}>Lektionen ({chapter.lessons.length})</h2>
-        {chapter.lessons.map((lesson) => {
-          const isDone = progress.completedLessons.includes(lesson.id);
-          const quizCorrect = lesson.quiz.filter((q) => progress.quizAnswers[q.id]?.isCorrect).length;
+        <h2 style={{ fontSize: '1.2rem' }}>Lektionen ({chapter.lessons.length})</h2>
+        <div className="syllabus-list">
+          {chapter.lessons.map((lesson) => {
+            const isDone = progress.completedLessons.includes(lesson.id);
+            const quizCorrect = lesson.quiz.filter((q) => progress.quizAnswers[q.id]?.isCorrect).length;
 
-          return (
-            <button
-              key={lesson.id}
-              type="button"
-              className="card card-interactive"
-              style={{
-                textAlign: 'left',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                gap: '1rem',
-              }}
-              onClick={() => onNavigate(`/lektion/${lesson.id}`)}
-            >
-              <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.85rem', minWidth: 0 }}>
-                {isDone ? (
-                  <CheckCircle2 size={21} style={{ color: 'var(--success)', flexShrink: 0, marginTop: '2px' }} />
-                ) : (
-                  <Circle size={21} style={{ color: 'var(--text-tertiary)', flexShrink: 0, marginTop: '2px' }} />
-                )}
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.3rem', minWidth: 0 }}>
-                  <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '0.5rem' }}>
-                    <span className="badge" style={{ fontFamily: 'var(--font-mono)' }}>
-                      {lesson.number}
-                    </span>
-                    <strong style={{ fontSize: '1.02rem' }}>{lesson.title}</strong>
-                  </div>
-                  <span style={{ fontSize: '0.88rem', color: 'var(--text-secondary)' }}>
-                    {lesson.subtitle}
-                  </span>
-                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem', marginTop: '0.2rem' }}>
-                    <span className="badge">
-                      <Clock size={12} />
-                      <span>{lesson.readingTimeMin} Min.</span>
-                    </span>
-                    <span className="badge">
-                      Quiz: {quizCorrect}/{lesson.quiz.length}
-                    </span>
-                    {lesson.tags.slice(0, 3).map((tag) => (
-                      <span key={tag} className="badge">
-                        {tag}
+            return (
+              <button
+                key={lesson.id}
+                type="button"
+                className="syllabus-row"
+                onClick={() => onNavigate(`/lektion/${lesson.id}`)}
+              >
+                <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.85rem', minWidth: 0 }}>
+                  {isDone ? (
+                    <CheckCircle2 size={20} style={{ color: 'var(--success)', flexShrink: 0, marginTop: '2px' }} />
+                  ) : (
+                    <Circle size={20} style={{ color: 'var(--text-tertiary)', flexShrink: 0, marginTop: '2px' }} />
+                  )}
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '0.28rem', minWidth: 0 }}>
+                    <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '0.5rem' }}>
+                      <span className="badge" style={{ fontFamily: 'var(--font-mono)' }}>
+                        {lesson.number}
                       </span>
-                    ))}
+                      <strong style={{ fontSize: '1rem' }}>{lesson.title}</strong>
+                    </div>
+                    <span style={{ fontSize: '0.88rem', color: 'var(--text-secondary)' }}>
+                      {lesson.subtitle}
+                    </span>
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem', marginTop: '0.15rem' }}>
+                      <span className="badge">
+                        <Clock size={12} />
+                        <span>{lesson.readingTimeMin} Min.</span>
+                      </span>
+                      <span className="badge">
+                        Quiz: {quizCorrect}/{lesson.quiz.length}
+                      </span>
+                    </div>
                   </div>
                 </div>
-              </div>
-              <ArrowRight size={18} style={{ color: 'var(--text-tertiary)', flexShrink: 0 }} />
-            </button>
-          );
-        })}
+                <ArrowRight size={17} style={{ color: 'var(--text-tertiary)', flexShrink: 0 }} />
+              </button>
+            );
+          })}
+        </div>
       </section>
     </div>
   );

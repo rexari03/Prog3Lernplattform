@@ -7,7 +7,7 @@ export const ch9KlassenObjekte: Chapter = {
   shortTitle: 'Klassen & Objekte',
   subtitle:
     'Klassenaufbau, Trennung in Header/Source, Konstruktion & Destruktion, Komposition, const-Methoden, Operatorüberladung, Dreier-Regel, friend, Exceptions & Streams.',
-  accentColor: '#db2777',
+  accentColor: '#4d7c0f',
   iconName: 'Box',
   lectureRef: 'Vorlesung 10',
   learningGoals: [

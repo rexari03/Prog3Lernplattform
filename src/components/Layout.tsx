@@ -95,10 +95,16 @@ export const Layout: React.FC<LayoutProps> = ({
       <aside className={`sidebar${mobileMenuOpen ? ' open' : ''}`} aria-label="Hauptnavigation">
         <div className="sidebar-header">
           <button type="button" className="brand-link" onClick={() => navigateAndClose('/')}>
-            <span className="brand-badge">C/++</span>
+            <span className="brand-badge" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M8 6C5.8 6 5 7 5 9v1.5C5 11.4 4.2 12 3 12c1.2 0 2 .6 2 1.5V15c0 2 .8 3 3 3" />
+                <path d="M16 6c2.2 0 3 1 3 3v1.5c0 .9.8 1.5 2 1.5-1.2 0-2 .6-2 1.5V15c0 2-.8 3-3 3" />
+                <circle cx="12" cy="12" r="1.6" fill="currentColor" />
+              </svg>
+            </span>
             <span className="brand-title">
-              <strong>Prog3 Plattform</strong>
-              <span>Systemnahe Programmierung</span>
+              <strong>Prog3 Werkstatt</strong>
+              <span>C &amp; C++ Skizzenbuch</span>
             </span>
           </button>
           <button

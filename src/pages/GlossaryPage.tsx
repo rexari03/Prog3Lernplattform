@@ -76,7 +76,7 @@ export const GlossaryPage: React.FC<GlossaryPageProps> = ({ onNavigate }) => {
 
       {mainTab === 'glossary' && (
         <>
-          <div className="card" style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
+          <div className="toolbar-strip">
             <div style={{ position: 'relative' }}>
               <Search
                 size={16}

@@ -42,32 +42,40 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ progress, onNaviga
     allLessons[0];
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '1.75rem' }}>
-      {/* Hero / Progress Card */}
-      <section
-        className="card"
-        style={{
-          display: 'flex',
-          flexDirection: 'column',
-          gap: '1.2rem',
-          background:
-            'linear-gradient(135deg, var(--bg-surface) 0%, var(--bg-subtle) 100%)',
-        }}
-      >
-        <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'flex-start', gap: '1rem' }}>
-          <div style={{ maxWidth: '64ch' }}>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '2.1rem' }}>
+      {/* Open Editorial Hero on Dot-Grid Canvas */}
+      <section className="editorial-hero">
+        <div className="editorial-hero-top">
+          <div style={{ maxWidth: '62ch' }}>
             <div className="page-eyebrow">
               <Sparkles size={14} />
-              <span>Programmieren III · C &amp; C++</span>
+              <span>Programmieren III · C &amp; C++ Werkstatt</span>
             </div>
-            <h1 className="page-title" style={{ marginTop: '0.35rem' }}>
-              Interaktive Lernplattform für systemnahe Programmierung
+            <h1 className="page-title" style={{ marginTop: '0.45rem' }}>
+              Speicher, Zeiger &amp; OOP{' '}
+              <span className="hero-highlight">
+                verstehen
+                <svg
+                  className="hero-squiggle"
+                  viewBox="0 0 180 12"
+                  fill="none"
+                  preserveAspectRatio="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M2 8.5C34 2.5 64 10.5 96 5.5C128 0.5 154 9 178 4.5"
+                    stroke="currentColor"
+                    strokeWidth="3.2"
+                    strokeLinecap="round"
+                  />
+                </svg>
+              </span>{' '}
+              statt nur auswendig lernen.
             </h1>
-            <p className="page-subtitle" style={{ marginTop: '0.5rem' }}>
-              Meistere Übersetzungspipeline, Zeigerarithmetik, Speicherlayout, Call-Stack, dynamische
-              Datenstrukturen sowie den Umstieg auf C++ inklusive Klassen, Dreier-Regel, Operatoren,
-              Exceptions &amp; Streams — mit {LAB_METADATA.length} Live-Laboren, Klausur-Trainer und
-              Übungsaufgaben.
+            <p className="page-subtitle" style={{ marginTop: '0.6rem' }}>
+              Alle {chapters.length} Vorlesungskapitel von der GCC-Pipeline über Zeigerarithmetik und
+              verkettete Listen bis zu C++-Klassen, Dreier-Regel &amp; Streams — mit{' '}
+              {LAB_METADATA.length} interaktiven Laboren und Klausur-Trainer.
             </p>
           </div>
 
@@ -85,131 +93,122 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ progress, onNaviga
           )}
         </div>
 
-        <div className="grid-4">
-          <div className="card" style={{ padding: '0.95rem' }}>
-            <div style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', fontWeight: 600 }}>
-              Lektionen abgeschlossen
-            </div>
-            <div style={{ fontSize: '1.45rem', fontWeight: 800, marginTop: '0.2rem', fontFamily: 'var(--font-mono)' }}>
+        {/* Hairline-divided Metric Strip (no 4 nested cards) */}
+        <div className="metric-strip">
+          <div className="metric-cell">
+            <span className="metric-label">Lektionen abgeschlossen</span>
+            <span className="metric-value">
               {completedCount} / {totalLessons}
-            </div>
-            <div className="progress-track" style={{ marginTop: '0.55rem' }}>
+            </span>
+            <div className="progress-track" style={{ marginTop: '0.35rem' }}>
               <div className="progress-fill" style={{ width: `${progressPct}%` }} />
             </div>
           </div>
 
-          <div className="card" style={{ padding: '0.95rem' }}>
-            <div style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', fontWeight: 600 }}>
-              Quizfragen gelöst
-            </div>
-            <div style={{ fontSize: '1.45rem', fontWeight: 800, marginTop: '0.2rem', fontFamily: 'var(--font-mono)' }}>
+          <div className="metric-cell">
+            <span className="metric-label">Quizfragen gelöst</span>
+            <span className="metric-value">
               {correctQuizzes} / {allQuizQuestions.length}
-            </div>
-            <div style={{ fontSize: '0.78rem', color: 'var(--text-tertiary)', marginTop: '0.35rem' }}>
-              {answeredQuizzes} beantwortet
-            </div>
+            </span>
+            <span className="metric-sub">{answeredQuizzes} beantwortet</span>
           </div>
 
-          <div className="card" style={{ padding: '0.95rem' }}>
-            <div style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', fontWeight: 600 }}>
-              Übungsaufgaben
-            </div>
-            <div style={{ fontSize: '1.45rem', fontWeight: 800, marginTop: '0.2rem', fontFamily: 'var(--font-mono)' }}>
+          <div className="metric-cell">
+            <span className="metric-label">Übungsaufgaben</span>
+            <span className="metric-value">
               {progress.completedExercises.length} / {allExercises.length}
-            </div>
-            <div style={{ fontSize: '0.78rem', color: 'var(--text-tertiary)', marginTop: '0.35rem' }}>
-              inkl. Bug-Hunt-Modus
-            </div>
+            </span>
+            <span className="metric-sub">inkl. Bug-Hunt-Modus</span>
           </div>
 
-          <div className="card" style={{ padding: '0.95rem' }}>
-            <div style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', fontWeight: 600 }}>
-              Lernkarten &amp; Labore
-            </div>
-            <div style={{ fontSize: '1.45rem', fontWeight: 800, marginTop: '0.2rem', fontFamily: 'var(--font-mono)' }}>
+          <div className="metric-cell">
+            <span className="metric-label">Karten &amp; Labore</span>
+            <span className="metric-value">
               {allFlashcards.length} / {LAB_METADATA.length} Labs
-            </div>
-            <div style={{ fontSize: '0.78rem', color: 'var(--text-tertiary)', marginTop: '0.35rem' }}>
-              Leitner-Wiederholung
-            </div>
+            </span>
+            <span className="metric-sub">Leitner-Wiederholung</span>
           </div>
         </div>
       </section>
 
-      {/* Quick Links */}
+      {/* Compact Workshop Bar */}
       <section>
-        <h2 style={{ fontSize: '1.15rem', marginBottom: '0.85rem' }}>Direktzugriff</h2>
-        <div className="grid-4">
+        <div className="workshop-bar">
           <button
             type="button"
-            className="card card-interactive"
-            style={{ textAlign: 'left', display: 'flex', flexDirection: 'column', gap: '0.45rem' }}
+            className="workshop-item"
             onClick={() => onNavigate('/labore')}
           >
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-              <FlaskConical size={20} style={{ color: 'var(--accent)' }} />
-              <ArrowRight size={15} style={{ color: 'var(--text-tertiary)' }} />
+              <FlaskConical size={18} style={{ color: 'var(--accent)' }} />
+              <ArrowRight size={14} style={{ color: 'var(--text-tertiary)' }} />
             </div>
             <strong>{LAB_METADATA.length} Interaktive Labore</strong>
-            <span style={{ fontSize: '0.82rem', color: 'var(--text-secondary)' }}>
-              GCC-Pipeline, Struct-Padding, Zeiger-Heap, Call-Stack, Linked List &amp; C++ OOP-Lebenszyklus
+            <span style={{ fontSize: '0.81rem', color: 'var(--text-secondary)' }}>
+              Pipeline, Padding, Zeiger, Stack, Listen &amp; C++ OOP
             </span>
           </button>
 
           <button
             type="button"
-            className="card card-interactive"
-            style={{ textAlign: 'left', display: 'flex', flexDirection: 'column', gap: '0.45rem' }}
+            className="workshop-item"
             onClick={() => onNavigate('/klausur-trainer')}
           >
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-              <GraduationCap size={20} style={{ color: 'var(--warning)' }} />
-              <ArrowRight size={15} style={{ color: 'var(--text-tertiary)' }} />
+              <GraduationCap size={18} style={{ color: 'var(--playful)' }} />
+              <ArrowRight size={14} style={{ color: 'var(--text-tertiary)' }} />
             </div>
             <strong>Klausur-Trainer</strong>
-            <span style={{ fontSize: '0.82rem', color: 'var(--text-secondary)' }}>
-              Filterbare Quiz-Sessions &amp; {allFlashcards.length} Leitner-Flashcards
+            <span style={{ fontSize: '0.81rem', color: 'var(--text-secondary)' }}>
+              {allQuizQuestions.length} Fragen &amp; {allFlashcards.length} Flashcards
             </span>
           </button>
 
           <button
             type="button"
-            className="card card-interactive"
-            style={{ textAlign: 'left', display: 'flex', flexDirection: 'column', gap: '0.45rem' }}
+            className="workshop-item"
             onClick={() => onNavigate('/lernpfade')}
           >
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-              <Compass size={20} style={{ color: 'var(--success)' }} />
-              <ArrowRight size={15} style={{ color: 'var(--text-tertiary)' }} />
+              <Compass size={18} style={{ color: 'var(--success)' }} />
+              <ArrowRight size={14} style={{ color: 'var(--text-tertiary)' }} />
             </div>
             <strong>{learningPaths.length} Lernpfade</strong>
-            <span style={{ fontSize: '0.82rem', color: 'var(--text-secondary)' }}>
-              Themenübergreifende Routen durch die Vorlesung (z. B. Speicher, Zeiger, C→C++)
+            <span style={{ fontSize: '0.81rem', color: 'var(--text-secondary)' }}>
+              Themenrouten von C-Modulen bis C++ OOP
             </span>
           </button>
 
           <button
             type="button"
-            className="card card-interactive"
-            style={{ textAlign: 'left', display: 'flex', flexDirection: 'column', gap: '0.45rem' }}
+            className="workshop-item"
             onClick={() => onNavigate('/uebungen')}
           >
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-              <ClipboardList size={20} style={{ color: 'var(--purple)' }} />
-              <ArrowRight size={15} style={{ color: 'var(--text-tertiary)' }} />
+              <ClipboardList size={18} style={{ color: 'var(--info)' }} />
+              <ArrowRight size={14} style={{ color: 'var(--text-tertiary)' }} />
             </div>
-            <strong>Übungen &amp; Spickzettel</strong>
-            <span style={{ fontSize: '0.82rem', color: 'var(--text-secondary)' }}>
-              Übungsblätter mit Stufen-Hints, Bug-Hunt &amp; Klausur-Referenztabellen
+            <strong>Übungen &amp; Bug-Hunt</strong>
+            <span style={{ fontSize: '0.81rem', color: 'var(--text-secondary)' }}>
+              Übungsblätter mit Hints &amp; Fehlersuche
             </span>
           </button>
         </div>
       </section>
 
-          {/* Chapter Cards */}
+      {/* Chapter Cards — clean stamps, NO side/top colored border bars, calm secondary buttons */}
       <section>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.85rem', flexWrap: 'wrap', gap: '0.5rem' }}>
-          <h2 style={{ fontSize: '1.15rem', display: 'flex', alignItems: 'center', gap: '0.45rem' }}>
+        <div
+          style={{
+            display: 'flex',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            marginBottom: '1rem',
+            flexWrap: 'wrap',
+            gap: '0.5rem',
+          }}
+        >
+          <h2 style={{ fontSize: '1.25rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
             <Layers size={19} style={{ color: 'var(--accent)' }} />
             <span>Alle {chapters.length} Vorlesungskapitel</span>
           </h2>
@@ -233,14 +232,20 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ progress, onNaviga
                   display: 'flex',
                   flexDirection: 'column',
                   justifyContent: 'space-between',
-                  gap: '0.9rem',
-                  borderTop: `3px solid ${ch.accentColor}`,
+                  gap: '0.95rem',
                 }}
               >
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem' }}>
-                    <span className="badge" style={{ borderColor: ch.accentColor, color: ch.accentColor }}>
-                      Kapitel {ch.number}
+                  <div
+                    style={{
+                      display: 'flex',
+                      justifyContent: 'space-between',
+                      alignItems: 'center',
+                      gap: '0.5rem',
+                    }}
+                  >
+                    <span className="chapter-stamp" style={{ color: ch.accentColor }}>
+                      KAP. {String(ch.number).padStart(2, '0')}
                     </span>
                     {chDone === chTotal && chTotal > 0 ? (
                       <span className="badge badge-success">
@@ -248,19 +253,25 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ progress, onNaviga
                         <span>Abgeschlossen</span>
                       </span>
                     ) : (
-                      <span style={{ fontSize: '0.78rem', fontFamily: 'var(--font-mono)', color: 'var(--text-secondary)' }}>
+                      <span
+                        style={{
+                          fontSize: '0.78rem',
+                          fontFamily: 'var(--font-mono)',
+                          color: 'var(--text-secondary)',
+                        }}
+                      >
                         {chDone}/{chTotal} Lektionen
                       </span>
                     )}
                   </div>
 
-                  <h3 style={{ fontSize: '1.1rem' }}>{ch.title}</h3>
+                  <h3 style={{ fontSize: '1.12rem', marginTop: '0.1rem' }}>{ch.title}</h3>
                   <p style={{ fontSize: '0.88rem', color: 'var(--text-secondary)', lineHeight: 1.55 }}>
                     {ch.subtitle}
                   </p>
                 </div>
 
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.7rem' }}>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
                   <div className="progress-track">
                     <div
                       className="progress-fill"
@@ -268,10 +279,18 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ progress, onNaviga
                     />
                   </div>
 
-                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', justifyContent: 'space-between' }}>
+                  <div
+                    style={{
+                      display: 'flex',
+                      flexWrap: 'wrap',
+                      gap: '0.5rem',
+                      justifyContent: 'space-between',
+                      alignItems: 'center',
+                    }}
+                  >
                     <button
                       type="button"
-                      className="btn btn-primary btn-sm"
+                      className="btn btn-sm"
                       onClick={() => onNavigate(`/kapitel/${ch.id}`)}
                     >
                       <span>Kapitel öffnen</span>
@@ -279,7 +298,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ progress, onNaviga
                     </button>
                     <button
                       type="button"
-                      className="btn btn-sm"
+                      className="btn btn-ghost btn-sm"
                       onClick={() => onNavigate(`/labore/${ch.labId}`)}
                     >
                       <FlaskConical size={14} />

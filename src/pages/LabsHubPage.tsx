@@ -100,12 +100,13 @@ export const LabsHubPage: React.FC<LabsHubPageProps> = ({ labId, onNavigate }) =
                 flexDirection: 'column',
                 justifyContent: 'space-between',
                 gap: '0.9rem',
-                borderTop: ch ? `3px solid ${ch.accentColor}` : undefined,
               }}
             >
               <div style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem' }}>
-                  <span className="badge badge-accent">Kapitel {lab.chapterNumber}</span>
+                  <span className="chapter-stamp" style={{ color: ch?.accentColor || 'var(--accent)' }}>
+                    KAP. {String(lab.chapterNumber).padStart(2, '0')}
+                  </span>
                   <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.75rem', color: 'var(--text-tertiary)' }}>
                     {lab.id}
                   </span>
@@ -124,7 +125,7 @@ export const LabsHubPage: React.FC<LabsHubPageProps> = ({ labId, onNavigate }) =
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
                 <button
                   type="button"
-                  className="btn btn-primary btn-sm"
+                  className="btn btn-sm"
                   onClick={() => onNavigate(`/labore/${lab.id}`)}
                 >
                   <span>Labor starten</span>

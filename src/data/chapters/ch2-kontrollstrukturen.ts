@@ -6,7 +6,7 @@ export const ch2Kontrollstrukturen: Chapter = {
   title: 'Kontrollstrukturen in C',
   shortTitle: 'Kontrollstrukturen',
   subtitle: 'Blöcke & Shadowing, C-Wahrheitswerte, Kurzschlussauswertung, Schleifen & Fehlercodes',
-  accentColor: '#0f9f6e',
+  accentColor: '#d95d39',
   iconName: 'GitBranch',
   lectureRef: 'Vorlesung Kapitel 3 · Prof. Dr. Holger Peine',
   learningGoals: [

@@ -6,7 +6,7 @@ export const ch1Uebersetzung: Chapter = {
   title: 'C-Programmierung & Übersetzung',
   shortTitle: 'Übersetzung & Build',
   subtitle: 'Modularisierung (.h/.c), GCC-Phasen, Präprozessor-Makros und Makefiles',
-  accentColor: '#2563eb',
+  accentColor: '#0f766e',
   iconName: 'Wrench',
   lectureRef: 'Vorlesung Kapitel 1–2 · Prof. Dr. Holger Peine',
   learningGoals: [

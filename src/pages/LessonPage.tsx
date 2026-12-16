@@ -94,16 +94,20 @@ export const LessonPage: React.FC<LessonPageProps> = ({
           <span>{lesson.number}</span>
         </div>
 
-        <div className="card" style={{ display: 'flex', flexDirection: 'column', gap: '0.9rem' }}>
+        <div
+          style={{
+            display: 'flex',
+            flexDirection: 'column',
+            gap: '0.85rem',
+            paddingBottom: '1.35rem',
+            borderBottom: '1.5px solid var(--border-subtle)',
+          }}
+        >
           <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '0.75rem' }}>
             <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '0.45rem' }}>
               <span
-                className="badge"
-                style={{
-                  fontFamily: 'var(--font-mono)',
-                  borderColor: chapter?.accentColor,
-                  color: chapter?.accentColor,
-                }}
+                className="chapter-stamp"
+                style={{ color: chapter?.accentColor }}
               >
                 Lektion {lesson.number}
               </span>
@@ -111,7 +115,7 @@ export const LessonPage: React.FC<LessonPageProps> = ({
                 <Clock size={12} />
                 <span>{lesson.readingTimeMin} Min. Lesezeit</span>
               </span>
-              {lesson.tags.map((tag) => (
+              {lesson.tags.slice(0, 3).map((tag) => (
                 <span key={tag} className="badge">
                   {tag}
                 </span>
@@ -132,11 +136,12 @@ export const LessonPage: React.FC<LessonPageProps> = ({
           <p className="page-subtitle">{lesson.subtitle}</p>
           <div
             style={{
-              padding: '0.85rem 1rem',
+              padding: '0.8rem 1rem',
               borderRadius: 'var(--radius-md)',
-              background: 'var(--bg-subtle)',
+              background: 'var(--bg-elevated)',
               border: '1px solid var(--border-subtle)',
               fontSize: '0.93rem',
+              maxWidth: '68ch',
             }}
           >
             <strong>Kurzfassung: </strong>
@@ -170,10 +175,11 @@ export const LessonPage: React.FC<LessonPageProps> = ({
 
       {/* Key Takeaways */}
       {lesson.keyTakeaways.length > 0 && (
-        <section className="card" style={{ borderLeft: '4px solid var(--success)' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.65rem' }}>
+        <section className="callout callout-tip">
+          <div className="callout-header">
             <BookmarkCheck size={19} style={{ color: 'var(--success)' }} />
-            <h2 style={{ fontSize: '1.12rem' }}>Key Takeaways</h2>
+            <span>Key Takeaways</span>
+            <span className="callout-tag">Merksätze</span>
           </div>
           <ul className="lesson-list">
             {lesson.keyTakeaways.map((item, idx) => (

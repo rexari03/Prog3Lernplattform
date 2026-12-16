@@ -176,7 +176,7 @@ export const part3LearningPaths: LearningPath[] = [
     title: 'Klassen und Objekte in C++',
     description:
       'Von der .h/.cpp-Modultrennung über Konstruktion, Destruktion, Komposition, const-Methoden, Operatorüberladung und Dreier-Regel bis zu friend, Exceptions und Streams.',
-    accentColor: '#db2777',
+    accentColor: '#4d7c0f',
     lessonIds: [
       'ch9-klassen-programmstruktur',
       'ch9-konstruktion-destruktion-copy',

@@ -6,7 +6,7 @@ export const ch7Datenstrukturen: Chapter = {
   title: 'Dynamische Datenstrukturen in C',
   shortTitle: 'Datenstrukturen',
   subtitle: 'Graphmodell, selbstreferenzierende Strukturen und einfach verkettete Listen',
-  accentColor: '#059669',
+  accentColor: '#b45309',
   iconName: 'GitFork',
   lectureRef: 'Vorlesung 8: Dynamische Datenstrukturen in C',
   learningGoals: [

@@ -707,7 +707,7 @@ export const CppOopLifecycleLab: React.FC<LabProps> = ({ initialTab }) => {
   return (
     <div className="lab-container">
       <div className="lab-header">
-        <div>
+        <div className="lab-title-group">
           <h3 className="lab-title">C++ OOP-, Lebenszyklus- &amp; Dreier-Regel-Labor</h3>
           <p className="lab-subtitle">
             Konstruktion/Destruktion (Quiz 10.1–10.5), flache vs. tiefe Kopie und{' '}
@@ -715,32 +715,32 @@ export const CppOopLifecycleLab: React.FC<LabProps> = ({ initialTab }) => {
             <code className="inline-code">friend</code>-Prüfer.
           </p>
         </div>
-        <div className="lab-tabs">
-          <button
-            type="button"
-            className={`lab-tab${tab === 'lifecycle' ? ' active' : ''}`}
-            onClick={() => setTab('lifecycle')}
-          >
-            <Layers size={15} />
-            <span>Lebenszyklus-Tracer</span>
-          </button>
-          <button
-            type="button"
-            className={`lab-tab${tab === 'rule-of-three' ? ' active' : ''}`}
-            onClick={() => setTab('rule-of-three')}
-          >
-            <Box size={15} />
-            <span>Dreier-Regel &amp; Heap</span>
-          </button>
-          <button
-            type="button"
-            className={`lab-tab${tab === 'const-methods' ? ' active' : ''}`}
-            onClick={() => setTab('const-methods')}
-          >
-            <ShieldCheck size={15} />
-            <span>const, this &amp; friend</span>
-          </button>
-        </div>
+      </div>
+      <div className="lab-tabs">
+        <button
+          type="button"
+          className={`lab-tab${tab === 'lifecycle' ? ' active' : ''}`}
+          onClick={() => setTab('lifecycle')}
+        >
+          <Layers size={15} />
+          <span>Lebenszyklus-Tracer</span>
+        </button>
+        <button
+          type="button"
+          className={`lab-tab${tab === 'rule-of-three' ? ' active' : ''}`}
+          onClick={() => setTab('rule-of-three')}
+        >
+          <Box size={15} />
+          <span>Dreier-Regel &amp; Heap</span>
+        </button>
+        <button
+          type="button"
+          className={`lab-tab${tab === 'const-methods' ? ' active' : ''}`}
+          onClick={() => setTab('const-methods')}
+        >
+          <ShieldCheck size={15} />
+          <span>const, this &amp; friend</span>
+        </button>
       </div>
 
       {tab === 'lifecycle' && (

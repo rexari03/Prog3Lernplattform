@@ -6,7 +6,7 @@ export const ch3Datenorganisation: Chapter = {
   title: 'Datenorganisation in C',
   shortTitle: 'Datenorganisation',
   subtitle: 'Skalare Datentypen, Arrays & Row-Major-Layout, Strings, Structs mit Padding, Typedef & Enums',
-  accentColor: '#d97706',
+  accentColor: '#0369a1',
   iconName: 'Database',
   lectureRef: 'Vorlesung Kapitel 4a–4e · Prof. Dr. Holger Peine',
   learningGoals: [

@@ -6,7 +6,7 @@ export const ch6EinAusgabe: Chapter = {
   title: 'Ein- und Ausgabe in C',
   shortTitle: 'Ein- & Ausgabe',
   subtitle: 'Formatierte Ausgabe (printf), sichere Eingabe (scanf) und Dateizugriff mit FILE*',
-  accentColor: '#0891b2',
+  accentColor: '#0e7490',
   iconName: 'Terminal',
   lectureRef: 'Vorlesung 7: Ein-/Ausgabe in C',
   learningGoals: [

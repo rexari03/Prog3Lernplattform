@@ -6,7 +6,7 @@ export const ch8VonCZuCpp: Chapter = {
   title: 'Von C zu C++',
   shortTitle: 'Von C zu C++',
   subtitle: 'Typisierung, Initialisierung, new/delete, Überladen, Namespaces, I/O & Referenzen',
-  accentColor: '#dc2626',
+  accentColor: '#be123c',
   iconName: 'Sparkles',
   lectureRef: 'Vorlesung 9: Von C zu C++',
   learningGoals: [

@@ -6,7 +6,7 @@ export const ch5Funktionen: Chapter = {
   title: 'Funktionen, Module & Callbacks',
   shortTitle: 'Funktionen',
   subtitle: 'Prototypen, Call-Stack, Opake Typen, Speicherklassen & Funktionszeiger',
-  accentColor: '#7c3aed',
+  accentColor: '#15803d',
   iconName: 'FunctionSquare',
   lectureRef: 'Vorlesung 6: Funktionen in C',
   learningGoals: [

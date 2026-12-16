@@ -498,7 +498,7 @@ export const learningPaths: LearningPath[] = [
     title: 'Module übersetzen und bauen',
     description:
       'Vom getrennten Header-/Implementierungsmodul über Präprozessor und GCC-Übersetzungskette bis zur automatisierten Makefile-Steuerung.',
-    accentColor: '#2563eb',
+    accentColor: '#0f766e',
     lessonIds: [
       'ch1-schnittstelle-implementierung',
       'ch1-praeprozessor',
@@ -513,7 +513,7 @@ export const learningPaths: LearningPath[] = [
     title: 'Daten und Zugriff',
     description:
       'Von elementaren Datentypen über Arrays und C-Strings hin zu Adressarithmetik, Stack-Parameterübergabe und dynamischer Heap-Verwaltung.',
-    accentColor: '#0891b2',
+    accentColor: '#0369a1',
     lessonIds: [
       'ch3-skalare-datentypen',
       'ch3-arrays',
@@ -530,7 +530,7 @@ export const learningPaths: LearningPath[] = [
     title: 'Strukturen und Kapselung',
     description:
       'Verbunddaten mit struct definieren, per Zeiger auf dem Heap verknüpfen und als opake Typen sauber über Modulgrenzen kapseln.',
-    accentColor: '#7c3aed',
+    accentColor: '#15803d',
     lessonIds: [
       'ch3-structs',
       'ch4-zeiger-auf-strukturen',
@@ -546,7 +546,7 @@ export const learningPaths: LearningPath[] = [
     title: 'Ein- und Ausgabe',
     description:
       'Formatierte Konsolenausgabe mit printf, sicheres Einlesen mit scanf inkl. stdin-Puffer-Verständnis sowie fgets und FILE*-Dateizugriff.',
-    accentColor: '#0d9488',
+    accentColor: '#0e7490',
     lessonIds: [
       'ch3-zeichenketten',
       'ch6-printf',
@@ -561,7 +561,7 @@ export const learningPaths: LearningPath[] = [
     title: 'Dynamische Strukturen',
     description:
       'Alle Zeiger-Grundlagen (Strukturzeiger, Doppelzeiger **, Heap) zusammenführen und auf einfach verkettete Listen anwenden.',
-    accentColor: '#059669',
+    accentColor: '#b45309',
     lessonIds: [
       'ch4-zeiger-auf-strukturen',
       'ch4-zeiger-auf-zeiger-const',
@@ -579,7 +579,7 @@ export const learningPaths: LearningPath[] = [
     title: 'Von C zu C++',
     description:
       'Schrittweiser Umstieg von C auf C++14: strengere Typisierung, {}‑Initialisierung, new/delete, Überladen, Namensräume, cout/cin und Referenzen.',
-    accentColor: '#dc2626',
+    accentColor: '#be123c',
     lessonIds: [
       'ch4-zeiger-auf-zeiger-const',
       'ch8-cpp-einfuehrung',
