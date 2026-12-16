@@ -136,12 +136,13 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ progress, onNaviga
         <div className="workshop-bar">
           <button
             type="button"
-            className="workshop-item"
+            className="workshop-item stagger-item"
+            style={{ '--stagger-i': 0 } as React.CSSProperties}
             onClick={() => onNavigate('/labore')}
           >
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
               <FlaskConical size={18} style={{ color: 'var(--accent)' }} />
-              <ArrowRight size={14} style={{ color: 'var(--text-tertiary)' }} />
+              <ArrowRight size={14} className="motion-arrow" style={{ color: 'var(--text-tertiary)' }} />
             </div>
             <strong>{LAB_METADATA.length} Interaktive Labore</strong>
             <span style={{ fontSize: '0.81rem', color: 'var(--text-secondary)' }}>
@@ -151,12 +152,13 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ progress, onNaviga
 
           <button
             type="button"
-            className="workshop-item"
+            className="workshop-item stagger-item"
+            style={{ '--stagger-i': 1 } as React.CSSProperties}
             onClick={() => onNavigate('/klausur-trainer')}
           >
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
               <GraduationCap size={18} style={{ color: 'var(--playful)' }} />
-              <ArrowRight size={14} style={{ color: 'var(--text-tertiary)' }} />
+              <ArrowRight size={14} className="motion-arrow" style={{ color: 'var(--text-tertiary)' }} />
             </div>
             <strong>Klausur-Trainer</strong>
             <span style={{ fontSize: '0.81rem', color: 'var(--text-secondary)' }}>
@@ -166,12 +168,13 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ progress, onNaviga
 
           <button
             type="button"
-            className="workshop-item"
+            className="workshop-item stagger-item"
+            style={{ '--stagger-i': 2 } as React.CSSProperties}
             onClick={() => onNavigate('/lernpfade')}
           >
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
               <Compass size={18} style={{ color: 'var(--success)' }} />
-              <ArrowRight size={14} style={{ color: 'var(--text-tertiary)' }} />
+              <ArrowRight size={14} className="motion-arrow" style={{ color: 'var(--text-tertiary)' }} />
             </div>
             <strong>{learningPaths.length} Lernpfade</strong>
             <span style={{ fontSize: '0.81rem', color: 'var(--text-secondary)' }}>
@@ -181,12 +184,13 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ progress, onNaviga
 
           <button
             type="button"
-            className="workshop-item"
+            className="workshop-item stagger-item"
+            style={{ '--stagger-i': 3 } as React.CSSProperties}
             onClick={() => onNavigate('/uebungen')}
           >
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
               <ClipboardList size={18} style={{ color: 'var(--info)' }} />
-              <ArrowRight size={14} style={{ color: 'var(--text-tertiary)' }} />
+              <ArrowRight size={14} className="motion-arrow" style={{ color: 'var(--text-tertiary)' }} />
             </div>
             <strong>Übungen &amp; Bug-Hunt</strong>
             <span style={{ fontSize: '0.81rem', color: 'var(--text-secondary)' }}>
@@ -219,7 +223,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ progress, onNaviga
         </div>
 
         <div className="grid-2">
-          {chapters.map((ch) => {
+          {chapters.map((ch, idx) => {
             const chTotal = ch.lessons.length;
             const chDone = ch.lessons.filter((l) => progress.completedLessons.includes(l.id)).length;
             const chPct = chTotal > 0 ? Math.round((chDone / chTotal) * 100) : 0;
@@ -227,13 +231,14 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ progress, onNaviga
             return (
               <div
                 key={ch.id}
-                className="card card-interactive"
+                className="card card-interactive stagger-item"
                 style={{
                   display: 'flex',
                   flexDirection: 'column',
                   justifyContent: 'space-between',
                   gap: '0.95rem',
-                }}
+                  '--stagger-i': idx,
+                } as React.CSSProperties}
               >
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
                   <div
@@ -294,7 +299,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ progress, onNaviga
                       onClick={() => onNavigate(`/kapitel/${ch.id}`)}
                     >
                       <span>Kapitel öffnen</span>
-                      <ArrowRight size={14} />
+                      <ArrowRight size={14} className="motion-arrow" />
                     </button>
                     <button
                       type="button"

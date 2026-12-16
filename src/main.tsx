@@ -5,6 +5,7 @@ import './styles/base.css';
 import './styles/layout.css';
 import './styles/components.css';
 import './styles/labs.css';
+import './styles/motion.css';
 import { App } from './App';
 
 ReactDOM.createRoot(document.getElementById('root')!).render(

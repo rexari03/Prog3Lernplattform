@@ -108,7 +108,7 @@ export const MiniQuiz: React.FC<MiniQuizProps> = ({ questions, quizAnswers, onRe
 
               {saved && (
                 <div
-                  className={`lab-status-banner ${saved.isCorrect ? 'success' : 'danger'}`}
+                  className={`lab-status-banner reveal-soft ${saved.isCorrect ? 'success' : 'danger'}`}
                   style={{ display: 'flex', alignItems: 'flex-start', gap: '0.6rem' }}
                 >
                   {saved.isCorrect ? (

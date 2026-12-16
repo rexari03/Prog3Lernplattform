@@ -89,18 +89,19 @@ export const LabsHubPage: React.FC<LabsHubPageProps> = ({ labId, onNavigate }) =
       </div>
 
       <div className="grid-2">
-        {LAB_METADATA.map((lab) => {
+        {LAB_METADATA.map((lab, idx) => {
           const ch = getChapterById(lab.chapterId);
           return (
             <div
               key={lab.id}
-              className="card card-interactive"
+              className="card card-interactive stagger-item"
               style={{
                 display: 'flex',
                 flexDirection: 'column',
                 justifyContent: 'space-between',
                 gap: '0.9rem',
-              }}
+                '--stagger-i': idx,
+              } as React.CSSProperties}
             >
               <div style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem' }}>
@@ -129,7 +130,7 @@ export const LabsHubPage: React.FC<LabsHubPageProps> = ({ labId, onNavigate }) =
                   onClick={() => onNavigate(`/labore/${lab.id}`)}
                 >
                   <span>Labor starten</span>
-                  <ArrowRight size={14} />
+                  <ArrowRight size={14} className="motion-arrow" />
                 </button>
                 {ch && (
                   <button

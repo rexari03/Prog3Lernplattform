@@ -240,9 +240,14 @@ export const Layout: React.FC<LayoutProps> = ({
               aria-label={theme === 'light' ? 'Dark Mode aktivieren' : 'Light Mode aktivieren'}
               title={theme === 'light' ? 'Dark Mode aktivieren' : 'Light Mode aktivieren'}
             >
-              {theme === 'light' ? <Moon size={17} /> : <Sun size={17} />}
+              <span key={theme} className="theme-icon-pop">
+                {theme === 'light' ? <Moon size={17} /> : <Sun size={17} />}
+              </span>
             </button>
           </div>
+          {route.page === 'lesson' && (
+            <div className="reading-progress-bar" aria-hidden="true" />
+          )}
         </header>
 
         <main className="page-content">{children}</main>

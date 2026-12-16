@@ -123,8 +123,9 @@ export const LessonPage: React.FC<LessonPageProps> = ({
             </div>
 
             <button
+              key={isComplete ? 'done' : 'todo'}
               type="button"
-              className={`btn btn-sm ${isComplete ? 'btn-success' : 'btn-primary'}`}
+              className={`btn btn-sm ${isComplete ? 'btn-success complete-pop' : 'btn-primary'}`}
               onClick={() => onToggleComplete(lesson.id)}
             >
               <CheckCircle2 size={15} />

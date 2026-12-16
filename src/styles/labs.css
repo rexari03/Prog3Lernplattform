@@ -176,7 +176,7 @@
 @media (max-width: 780px) {
   .lab-grid-2,
   .lab-grid-3 {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .lab-body {
     padding: 0.9rem;

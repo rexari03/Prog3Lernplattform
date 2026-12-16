@@ -744,7 +744,7 @@ export const CppOopLifecycleLab: React.FC<LabProps> = ({ initialTab }) => {
       </div>
 
       {tab === 'lifecycle' && (
-        <div className="lab-body" style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+        <div key="lifecycle" className="lab-body lab-tab-panel" style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
           <div className="pill-row">
             {QUIZ_SCENARIOS.map((sc) => (
               <button
@@ -976,6 +976,7 @@ export const CppOopLifecycleLab: React.FC<LabProps> = ({ initialTab }) => {
                       return (
                         <span
                           key={`${tok}-${i}`}
+                          className="token-pop"
                           style={{
                             padding: '0.15rem 0.45rem',
                             borderRadius: '4px',
@@ -1001,7 +1002,7 @@ export const CppOopLifecycleLab: React.FC<LabProps> = ({ initialTab }) => {
       )}
 
       {tab === 'rule-of-three' && (
-        <div className="lab-body" style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+        <div key="rule-of-three" className="lab-body lab-tab-panel" style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem', justifyContent: 'space-between', alignItems: 'center' }}>
             <div className="pill-row">
               <button
@@ -1250,7 +1251,7 @@ export const CppOopLifecycleLab: React.FC<LabProps> = ({ initialTab }) => {
       )}
 
       {tab === 'const-methods' && (
-        <div className="lab-body" style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+        <div key="const-methods" className="lab-body lab-tab-panel" style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
           <div style={{ fontSize: '0.88rem', color: 'var(--text-secondary)' }}>
             Wähle einen Vorlesungs-Prüffall, um den Typ von <code className="inline-code">this</code>, die{' '}
             <code className="inline-code">const</code>-Verträglichkeit und die <code className="inline-code">friend</code>-Regel zu testen:

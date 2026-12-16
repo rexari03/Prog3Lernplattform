@@ -409,7 +409,7 @@ export const ExamTrainerPage: React.FC<ExamTrainerPageProps> = ({
               Keine Flashcards in dieser Auswahl. Wähle eine andere Box oder Kapitel.
             </div>
           ) : (
-            <div className="flashcard-box">
+            <div key={currentCard.id} className="flashcard-box card-swap-enter">
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem' }}>
                 <div style={{ display: 'flex', gap: '0.4rem', alignItems: 'center' }}>
                   <span className="badge badge-accent">
@@ -435,6 +435,7 @@ export const ExamTrainerPage: React.FC<ExamTrainerPageProps> = ({
 
                 {flipped && (
                   <div
+                    className="reveal-soft"
                     style={{
                       marginTop: '0.4rem',
                       padding: '0.95rem 1rem',

@@ -78,6 +78,8 @@ export const App: React.FC = () => {
     }
   };
 
+  const routeKey = JSON.stringify(route);
+
   return (
     <>
       <Layout
@@ -88,7 +90,9 @@ export const App: React.FC = () => {
         onToggleTheme={toggleTheme}
         onOpenSearch={() => setSearchOpen(true)}
       >
-        {renderPage()}
+        <div key={routeKey} className="page-stage">
+          {renderPage()}
+        </div>
       </Layout>
 
       <SearchModal

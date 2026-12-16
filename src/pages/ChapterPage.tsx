@@ -110,7 +110,7 @@ export const ChapterPage: React.FC<ChapterPageProps> = ({ chapterId, progress, o
                 onClick={() => onNavigate(`/labore/${chapter.labId}`)}
               >
                 <span>Labor öffnen</span>
-                <ArrowRight size={14} />
+                <ArrowRight size={14} className="motion-arrow" />
               </button>
             </div>
           </div>
@@ -159,7 +159,7 @@ export const ChapterPage: React.FC<ChapterPageProps> = ({ chapterId, progress, o
                     </div>
                   </div>
                 </div>
-                <ArrowRight size={17} style={{ color: 'var(--text-tertiary)', flexShrink: 0 }} />
+                <ArrowRight size={17} className="motion-arrow" style={{ color: 'var(--text-tertiary)', flexShrink: 0 }} />
               </button>
             );
           })}
